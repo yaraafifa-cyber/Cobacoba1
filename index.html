@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blush-white': '#FCF5F5', /* Putih setengah pink lembut */
+                        'soft-pink': '#E6C6D1',   /* Soft pink */
+                        'dark-mauve': '#543D46',   /* Dark mauve untuk aksen teks & tombol */
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FCF5F5;
+            color: #543D46;
+            overflow: hidden; /* Mengunci scroll saat cover masih aktif */
+        }
+
+        /* Animasi Transisi Cover */
+        .cover-slide-up {
+            transform: translateY(-100%);
+            transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        /* Custom smooth transition */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Message Styling */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-soft-pink/30 selection:text-dark-mauve">
+
+    <!-- 1. COVER SECTION OVERLAY -->
+    <div id="cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blush-white px-4 transition-transform duration-1000">
+        <div class="text-center p-8 bg-white border border-soft-pink rounded-3xl shadow-xl max-w-md w-full">
+            <p class="font-serif text-xs tracking-[0.3em] uppercase text-dark-mauve/70 mb-3">The Wedding Of</p>
+            <h1 class="font-script text-6xl text-dark-mauve mb-6">Yara & Irun</h1>
+          
+            <button onclick="openInvitation()" class="bg-dark-mauve hover:bg-dark-mauve/90 text-white font-sans text-xs tracking-widest uppercase py-4 px-8 rounded-full transition-all duration-300 shadow-lg flex items-center justify-center gap-2 mx-auto hover:-translate-y-0.5 active:translate-y-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 4.419c-2.826-5.695-11.999-4.064-11.999 3.27 0 7.27 9.903 10.938 11.999 15.311 2.096-4.373 12-8.041 12-15.311 0-7.327-9.17-8.972-12-3.27z"/></svg>
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER (Hidden/No-scroll initially) -->
+    <main id="main-content" class="min-h-screen relative max-w-[480px] mx-auto bg-blush-white shadow-2xl overflow-x-hidden">
+        
+        <!-- 2. FULL SCREEN AUTOPLAY VIDEO -->
+        <section class="relative w-full h-screen bg-blush-white">
+            <!-- Ganti src di bawah ini dengan URL videomu sendiri -->
+            <video id="myVideo" playsinline loop muted class="w-full h-full object-cover pointer-events-none">
+                <source src="video-undangan.mp4" type="video/mp4">
+                Browser tidak mendukung video.
+            </video>
+            <!-- Gradient fading lembut agar transisi video ke konten berikutnya terlihat mulus -->
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-blush-white to-transparent"></div>
+        </section>
+
+        <!-- 3. DETAIL ACARA & LOKASI -->
+        <section class="py-20 px-6 relative z-10 bg-blush-white">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-5xl text-dark-mauve mb-4">Waktu & Tempat</h2>
+                <p class="font-serif text-sm italic text-dark-mauve/80 leading-relaxed max-w-sm mx-auto">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir pada hari bahagia pernikahan kami:
+                </p>
+            </div>
+
+            <!-- Kartu Info Acara -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-soft-pink mb-8">
+                <!-- Akad Nikah -->
+                <div class="text-center mb-6">
+                    <h3 class="font-serif text-2xl font-bold mb-3 text-dark-mauve">Akad Nikah</h3>
+                    <div class="flex items-center justify-center gap-2 text-dark-mauve/80 text-sm mb-1.5 font-sans">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-soft-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        Minggu, 31 Mei 2026
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-dark-mauve/80 text-sm font-sans">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-soft-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        07:30 WIB - Selesai
+                    </div>
+                </div>
+
+                <div class="h-px w-full bg-soft-pink/50 my-6"></div>
+
+                <!-- Resepsi -->
+                <div class="text-center mb-6">
+                    <h3 class="font-serif text-2xl font-bold mb-3 text-dark-mauve">Resepsi</h3>
+                    <div class="flex items-center justify-center gap-2 text-dark-mauve/80 text-sm mb-1.5 font-sans">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-soft-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        Minggu, 31 Mei 2026
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-dark-mauve/80 text-sm font-sans">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-soft-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        10:30 - 12:30 WIB
+                    </div>
+                </div>
+
+                <!-- Lokasi Map Link -->
+                <div class="bg-blush-white rounded-2xl p-4 text-center mt-6 border border-soft-pink/30">
+                    <p class="font-bold text-dark-mauve mb-1 text-base">Kediaman Mempelai Wanita</p>
+                    <p class="text-xs text-dark-mauve/70 mb-4 max-w-xs mx-auto">Dk. Kodo'an Lor (Gg. 1 Podomulyo), Kel. Lebo, Kec. Warungasem, Kab. Batang</p>
+                    
+                    <a href="https://maps.app.goo.gl/DLDfKmhtxtavJbXm7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-soft-pink text-dark-mauve font-semibold px-6 py-2.5 rounded-full text-xs tracking-wider uppercase shadow-sm hover:bg-soft-pink/80 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        Buka Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. RSVP SECTION (GO TO WHATSAPP) -->
+        <section class="py-16 px-6 bg-white rounded-t-[2.5rem] border-t border-soft-pink/50">
+            <div class="text-center mb-10">
+                <h2 class="font-script text-5xl text-dark-mauve mb-2">Konfirmasi Kehadiran</h2>
+                <p class="font-serif text-sm italic text-dark-mauve/70">Silakan konfirmasi kehadiran Anda melalui form di bawah ini.</p>
+            </div>
+
+            <form id="rsvpForm" onsubmit="sendToWhatsApp(event)" class="bg-blush-white p-6 rounded-3xl border border-soft-pink/50 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold tracking-wider text-dark-mauve/80 uppercase mb-1">Nama Tamu</label>
+                    <input type="text" id="guestName" required placeholder="Nama Lengkap Anda" class="w-full px-4 py-3 rounded-2xl border border-soft-pink bg-white focus:outline-none focus:border-dark-mauve text-dark-mauve placeholder:text-dark-mauve/40 text-sm">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-semibold tracking-wider text-dark-mauve/80 uppercase mb-1">Status Kehadiran</label>
+                    <select id="guestAttendance" class="w-full px-4 py-3 rounded-2xl border border-soft-pink bg-white focus:outline-none focus:border-dark-mauve text-dark-mauve text-sm">
+                        <option value="Hadir">Saya Akan Hadir</option>
+                        <option value="Mungkin Hadir">Mungkin Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold tracking-wider text-dark-mauve/80 uppercase mb-1">Jumlah Tamu Yang Hadir</label>
+                    <select id="guestCount" class="w-full px-4 py-3 rounded-2xl border border-soft-pink bg-white focus:outline-none focus:border-dark-mauve text-dark-mauve text-sm">
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold tracking-wider text-dark-mauve/80 uppercase mb-1">Ucapan & Doa Restu</label>
+                    <textarea id="guestWishes" required rows="3" placeholder="Tulis ucapan selamat Anda di sini..." class="w-full px-4 py-3 rounded-2xl border border-soft-pink bg-white focus:outline-none focus:border-dark-mauve text-dark-mauve placeholder:text-dark-mauve/40 text-sm resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-dark-mauve hover:bg-dark-mauve/90 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 text-sm shadow-md tracking-wider uppercase flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm5.835-2.195c1.625.964 3.202 1.459 4.937 1.46 5.4 0 9.794-4.354 9.797-9.704.002-2.592-1.001-5.029-2.825-6.855-1.823-1.825-4.253-2.83-6.849-2.83-5.394 0-9.786 4.355-9.79 9.702-.001 1.83.51 3.511 1.48 5.151l-.97 3.547 3.65-.951zm12.333-6.195c-.302-.151-1.786-.882-2.063-.982-.277-.1-.479-.151-.68.151-.202.3-.777.982-.954 1.185-.177.202-.353.226-.655.075-1.206-.604-1.986-1.106-2.785-2.48-.2-.344.2-.32.571-1.063.096-.201.048-.377-.024-.527-.072-.15-1.01-2.435-1.01-2.585-.15-.15-.3-.15-.402-.15h-.402c-.151 0-.398.057-.604.277-.206.222-.782.765-.782 1.861s.798 2.152.91 2.302c.11.15 1.571 2.4 3.805 3.367.532.23 1.05.367 1.41.482.534.17 1.02.146 1.405.088.429-.064 1.398-.57 1.597-1.121.2-.55.2-1.02.14-1.121-.06-.1-.222-.15-.524-.301z"/></svg>
+                    Kirim RSVP ke WhatsApp
+                </button>
+            </form>
+        </section>
+
+
+            <!-- Footer -->
+            <p class="mt-16 text-xs italic text-dark-mauve/60 font-serif">
+                Terima kasih atas doa dan restu yang telah diberikan.
+            </p>
+            <h3 class="text-3xl font-script mt-4 text-dark-mauve">Yara & Irun</h3>
+        </section>
+
+    </main>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="bgMusic" loop>
+        <!-- Ganti src di bawah ini dengan URL musik/lagu romantis pilihanmu -->
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Toast Notification Element -->
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-dark-mauve text-white px-6 py-3 rounded-full shadow-lg font-sans text-xs z-50 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span id="toast-msg">Salin Sukses!</span>
+    </div>
+
+    <!-- Scripts Logic -->
+    <script>
+        // LOGIKA BUKA UNDANGAN
+        function openInvitation() {
+            const cover = document.getElementById('cover');
+            const video = document.getElementById('myVideo');
+            const bgMusic = document.getElementById('bgMusic');
+            
+            // Animasi Cover Bergeser Ke Atas
+            cover.classList.add('cover-slide-up');
+            
+            // Mengizinkan scroll halaman utama
+            document.body.style.overflow = 'auto';
+
+            // Memutar video (selalu mute karena aturan browser)
+            if (video) {
+                video.play().catch(e => console.log("Video autoplay dihentikan browser:", e));
+            }
+
+            // Memutar backsound audio (dengan suara)
+            if (bgMusic) {
+                bgMusic.volume = 0.5;
+                bgMusic.play().catch(e => console.log("Backsound autoplay diblokir browser:", e));
+            }
+
+            // Hapus elemen cover dari DOM setelah animasi beres agar performa mulus
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 1000);
+        }
+
+        // CUSTOM TOAST (Pengganti Alert)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // RSVP FORM REDIRECT KE WHATSAPP
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Mencegah reload halaman
+
+            // GANTI NOMOR DI BAWAH INI DENGAN NOMOR WHATSAPP-MU (Format: gunakan kode negara tanpa '+' atau '0')
+            // Contoh: 628123456789 (untuk nomor 08123456789)
+            const myWhatsAppNumber = "6289619392460"; 
+
+            const name = document.getElementById('guestName').value;
+            const attendance = document.getElementById('guestAttendance').value;
+            const count = document.getElementById('guestCount').value;
+            const wishes = document.getElementById('guestWishes').value;
+
+            // Merangkai isi pesan teks
+            const textMessage = `Halo Yara & Irun, \n\nSaya ingin mengonfirmasi kehadiran untuk acara pernikahan Anda:\n\n*Nama:* ${name}\n*Kehadiran:* ${attendance}\n*Jumlah Tamu:* ${count} Orang\n*Ucapan & Doa:* ${wishes}`;
+
+            // Melakukan encoding teks agar aman dibaca url browser
+            const encodedText = encodeURIComponent(textMessage);
+
+            // Membuka tab/aplikasi WhatsApp langsung ke nomor tujuan
+            const waUrl = `https://wa.me/${6289619392460}?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
